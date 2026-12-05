@@ -4,7 +4,9 @@ import org.example.ebankservice.entities.BankAccount;
 import org.example.ebankservice.repository.BankAccountRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.Date;
 import java.util.List;
+import java.util.UUID;
 
 @Service
 public class EbankService {
@@ -21,6 +23,8 @@ public class EbankService {
         return accountRepository.findById(id).orElseThrow(()->new RuntimeException("Account Not Found"));
     }
     public BankAccount save(BankAccount bankAccount){
+        bankAccount.setId(UUID.randomUUID().toString());
+        bankAccount.setCreatedAt(new Date());
         return accountRepository.save(bankAccount);
     }
 }
